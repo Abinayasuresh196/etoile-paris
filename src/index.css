@@ -1,0 +1,90 @@
+@import '@fontsource-variable/playfair-display';
+@import '@fontsource-variable/playfair-display/wght-italic.css';
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #101c35;
+  --color-pearl: #f6f2e9;
+  --color-coral: #ff5b5f;
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Palette helpers — everything is derived from the three brand colours */
+:root {
+  --ink: #101c35;
+  --pearl: #f6f2e9;
+  --coral: #ff5b5f;
+  --pad: clamp(20px, 5vw, 72px);
+}
+
+html { background: var(--ink); scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--pearl);
+  background: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+::selection { background: var(--coral); color: var(--ink); }
+
+.hero-h { height: 100vh; height: 100svh; }
+
+/* Typography scale */
+.display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; line-height: 0.95; }
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.wrap { padding-inline: var(--pad); max-width: 1440px; margin-inline: auto; }
+.hairline { border-color: color-mix(in srgb, var(--pearl) 16%, transparent); }
+
+/* Focus */
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
+
+/* Line / word reveal helpers (animated by GSAP) */
+.reveal-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.reveal-line > span { display: block; will-change: transform; }
+
+/* Hero atmosphere */
+@keyframes kenburns { from { transform: scale(1.04) translate3d(0,0,0); } to { transform: scale(1.14) translate3d(-1.2%, -1%, 0); } }
+.kenburns { animation: kenburns 28s ease-in-out infinite alternate; }
+
+@keyframes scrollcue { 0% { transform: translateY(-100%); } 60%,100% { transform: translateY(100%); } }
+.scrollcue::after { content: ''; position: absolute; inset: 0; background: var(--coral); animation: scrollcue 2.1s var(--ease-out-expo) infinite; }
+
+@keyframes glowpulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+.glowpulse { animation: glowpulse 5s ease-in-out infinite; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 38s linear infinite; }
+
+/* Night-light shimmer for the closing CTA */
+@keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+.twinkle { animation: twinkle var(--d, 3s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .scrollcue::after, .glowpulse, .marquee-track, .twinkle { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 24s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin-slow { animation: none !important; } }
+
+@keyframes sweep { from { transform: translateX(-10%) skewX(-12deg); } to { transform: translateX(210%) skewX(-12deg); } }
+@media (prefers-reduced-motion: reduce) { .beam > div { animation: none !important; } }
